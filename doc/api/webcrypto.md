@@ -103,7 +103,6 @@ Algorithms:
 
 Key Formats:
 
-* `'raw-private'`
 * `'raw-public'`
 * `'raw-secret'`
 * `'raw-seed'`
@@ -888,7 +887,7 @@ changes:
 -->
 
 * `format` {string} Must be one of `'raw'`, `'pkcs8'`, `'spki'`, `'jwk'`, `'raw-secret'`[^modern-algos],
-  `'raw-public'`[^modern-algos], `'raw-private'`[^modern-algos], or `'raw-seed'`[^modern-algos].
+  `'raw-public'`[^modern-algos], or `'raw-seed'`[^modern-algos].
 * `key` {CryptoKey}
 * Returns: {Promise} Fulfills with an {ArrayBuffer|Object} upon success.
 
@@ -904,23 +903,23 @@ When `format` is `'jwk'` and the export is successful, the returned promise
 will be resolved with a JavaScript object conforming to the [JSON Web Key][]
 specification.
 
-| Supported Key Algorithm      | `'spki'` | `'pkcs8'` | `'jwk'` | `'raw'` | `'raw-secret'` | `'raw-public'` | `'raw-private'` | `'raw-seed'` |
-| ---------------------------- | -------- | --------- | ------- | ------- | -------------- | -------------- | --------------- | ------------ |
-| `'AES-CBC'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-CTR'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-GCM'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-KW'`                   |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'ECDH'`                     | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'ECDSA'`                    | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'Ed25519'`                  | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'Ed448'`[^secure-curves]    | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'HMAC'`                     |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'ML-DSA-44'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'ML-DSA-65'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'ML-DSA-87'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'RSA-OAEP'`                 | ✔        | ✔         | ✔       |         |                |                |                 |              |
-| `'RSA-PSS'`                  | ✔        | ✔         | ✔       |         |                |                |                 |              |
-| `'RSASSA-PKCS1-v1_5'`        | ✔        | ✔         | ✔       |         |                |                |                 |              |
+| Supported Key Algorithm      | `'spki'` | `'pkcs8'` | `'jwk'` | `'raw'` | `'raw-secret'` | `'raw-public'` | `'raw-seed'` |
+| ---------------------------- | -------- | --------- | ------- | ------- | -------------- | -------------- | ------------ |
+| `'AES-CBC'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-CTR'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-GCM'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-KW'`                   |          |           | ✔       | ✔       | ✔              |                |              |
+| `'ECDH'`                     | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'ECDSA'`                    | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'Ed25519'`                  | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'Ed448'`[^secure-curves]    | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'HMAC'`                     |          |           | ✔       | ✔       | ✔              |                |              |
+| `'ML-DSA-44'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'ML-DSA-65'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'ML-DSA-87'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'RSA-OAEP'`                 | ✔        | ✔         | ✔       |         |                |                |              |
+| `'RSA-PSS'`                  | ✔        | ✔         | ✔       |         |                |                |              |
+| `'RSASSA-PKCS1-v1_5'`        | ✔        | ✔         | ✔       |         |                |                |              |
 
 ### `subtle.getPublicKey(key, keyUsages)`
 
@@ -997,7 +996,7 @@ changes:
 -->
 
 * `format` {string} Must be one of `'raw'`, `'pkcs8'`, `'spki'`, `'jwk'`, `'raw-secret'`[^modern-algos],
-  `'raw-public'`[^modern-algos], `'raw-private'`[^modern-algos], or `'raw-seed'`[^modern-algos].
+  `'raw-public'`[^modern-algos], or `'raw-seed'`[^modern-algos].
 * `keyData` {ArrayBuffer|TypedArray|DataView|Buffer|Object}
 
 <!--lint disable maximum-line-length remark-lint-->
@@ -1019,27 +1018,27 @@ If importing a `'PBKDF2'` key, `extractable` must be `false`.
 
 The algorithms currently supported include:
 
-| Supported Key Algorithm      | `'spki'` | `'pkcs8'` | `'jwk'` | `'raw'` | `'raw-secret'` | `'raw-public'` | `'raw-private'` | `'raw-seed'` |
-| ---------------------------- | -------- | --------- | ------- | ------- | -------------- | -------------- | --------------- | ------------ |
-| `'AES-CBC'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-CTR'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-GCM'`                  |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'AES-KW'`                   |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'ECDH'`                     | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'ECDSA'`                    | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'Ed25519'`                  | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'Ed448'`[^secure-curves]    | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'HDKF'`                     |          |           |         | ✔       | ✔              |                |                 |              |
-| `'HMAC'`                     |          |           | ✔       | ✔       | ✔              |                |                 |              |
-| `'ML-DSA-44'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'ML-DSA-65'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'ML-DSA-87'`[^modern-algos] |          |           | ✔       |         |                | ✔              |                 | ✔            |
-| `'PBKDF2'`                   |          |           |         | ✔       | ✔              |                |                 |              |
-| `'RSA-OAEP'`                 | ✔        | ✔         | ✔       |         |                |                |                 |              |
-| `'RSA-PSS'`                  | ✔        | ✔         | ✔       |         |                |                |                 |              |
-| `'RSASSA-PKCS1-v1_5'`        | ✔        | ✔         | ✔       |         |                |                |                 |              |
-| `'X25519'`                   | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
-| `'X448'`[^secure-curves]     | ✔        | ✔         | ✔       | ✔       |                | ✔              |                 |              |
+| Supported Key Algorithm      | `'spki'` | `'pkcs8'` | `'jwk'` | `'raw'` | `'raw-secret'` | `'raw-public'` | `'raw-seed'` |
+| ---------------------------- | -------- | --------- | ------- | ------- | -------------- | -------------- | ------------ |
+| `'AES-CBC'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-CTR'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-GCM'`                  |          |           | ✔       | ✔       | ✔              |                |              |
+| `'AES-KW'`                   |          |           | ✔       | ✔       | ✔              |                |              |
+| `'ECDH'`                     | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'ECDSA'`                    | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'Ed25519'`                  | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'Ed448'`[^secure-curves]    | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'HDKF'`                     |          |           |         | ✔       | ✔              |                |              |
+| `'HMAC'`                     |          |           | ✔       | ✔       | ✔              |                |              |
+| `'ML-DSA-44'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'ML-DSA-65'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'ML-DSA-87'`[^modern-algos] |          |           | ✔       |         |                | ✔              | ✔            |
+| `'PBKDF2'`                   |          |           |         | ✔       | ✔              |                |              |
+| `'RSA-OAEP'`                 | ✔        | ✔         | ✔       |         |                |                |              |
+| `'RSA-PSS'`                  | ✔        | ✔         | ✔       |         |                |                |              |
+| `'RSASSA-PKCS1-v1_5'`        | ✔        | ✔         | ✔       |         |                |                |              |
+| `'X25519'`                   | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
+| `'X448'`[^secure-curves]     | ✔        | ✔         | ✔       | ✔       |                | ✔              |              |
 
 ### `subtle.sign(algorithm, key, data)`
 
@@ -1089,7 +1088,7 @@ added: v15.0.0
 -->
 
 * `format` {string} Must be one of `'raw'`, `'pkcs8'`, `'spki'`, `'jwk'`, `'raw-secret'`[^modern-algos],
-  `'raw-public'`[^modern-algos], `'raw-private'`[^modern-algos], or `'raw-seed'`[^modern-algos].
+  `'raw-public'`[^modern-algos], or `'raw-seed'`[^modern-algos].
 * `wrappedKey` {ArrayBuffer|TypedArray|DataView|Buffer}
 * `unwrappingKey` {CryptoKey}
 
@@ -1192,7 +1191,7 @@ added: v15.0.0
 <!--lint disable maximum-line-length remark-lint-->
 
 * `format` {string} Must be one of `'raw'`, `'pkcs8'`, `'spki'`, `'jwk'`, `'raw-secret'`[^modern-algos],
-  `'raw-public'`[^modern-algos], `'raw-private'`[^modern-algos], or `'raw-seed'`[^modern-algos].
+  `'raw-public'`[^modern-algos], or `'raw-seed'`[^modern-algos].
 * `key` {CryptoKey}
 * `wrappingKey` {CryptoKey}
 * `wrapAlgo` {string|Algorithm|RsaOaepParams|AesCtrParams|AesCbcParams|AesGcmParams}
