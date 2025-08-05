@@ -6,6 +6,8 @@ const common = require('../common');
 if (!common.hasCrypto)
   common.skip('missing crypto');
 
+const { hasOpenSSL } = require('../common/crypto');
+
 const assert = require('assert');
 const { types: { isCryptoKey } } = require('util');
 const {
@@ -157,16 +159,25 @@ const vectors = {
   },
 };
 
+if (hasOpenSSL(3, 5)) {
+  for (const name of ['ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87']) {
+    vectors[name] = {
+      result: 'CryptoKeyPair',
+      usages: [
+        'sign',
+        'verify',
+      ],
+    };
+  }
+}
+
 // Test invalid algorithms
 {
   async function test(algorithm) {
     return assert.rejects(
       // The extractable and usages values are invalid here also,
       // but the unrecognized algorithm name should be caught first.
-      subtle.generateKey(algorithm, 7, []), {
-        message: /Unrecognized algorithm name/,
-        name: 'NotSupportedError',
-      });
+      subtle.generateKey(algorithm, 7, []), { name: 'NotSupportedError' });
   }
 
   const tests = [
@@ -359,10 +370,7 @@ const vectors = {
         modulusLength,
         publicExponent,
         hash
-      }, true, usages), {
-        message: /Unrecognized algorithm name/,
-        name: 'NotSupportedError',
-      });
+      }, true, usages), { name: 'NotSupportedError' });
     }));
 
     await Promise.all(['', {}, 1, false].map((usages) => {
@@ -393,15 +401,15 @@ const vectors = {
       'RSASSA-PKCS1-v1_5',
       1024,
       Buffer.from([1, 0, 1]),
-      'SHA-256',
+      'SHA-1',
       ['sign'],
       ['verify'],
     ],
     [
       'RSA-PSS',
-      2048,
+      1024,
       Buffer.from([1, 0, 1]),
-      'SHA-512',
+      'SHA-256',
       ['sign'],
       ['verify'],
     ],
@@ -409,7 +417,7 @@ const vectors = {
       'RSA-OAEP',
       1024,
       Buffer.from([3]),
-      'SHA-384',
+      'SHA3-256',
       ['decrypt', 'unwrapKey'],
       ['encrypt', 'wrapKey'],
     ],
@@ -571,6 +579,9 @@ const vectors = {
         case 'SHA-256': length = 512; break;
         case 'SHA-384': length = 1024; break;
         case 'SHA-512': length = 1024; break;
+        case 'SHA3-256': length = 1088; break;
+        case 'SHA3-384': length = 832; break;
+        case 'SHA3-512': length = 576; break;
       }
     }
 
@@ -590,7 +601,6 @@ const vectors = {
     [1, false, null].forEach(async (hash) => {
       await assert.rejects(
         subtle.generateKey({ name: 'HMAC', length, hash }, true, usages), {
-          message: /Unrecognized algorithm name/,
           name: 'NotSupportedError',
         });
     });
@@ -601,6 +611,9 @@ const vectors = {
     [ undefined, 'SHA-256', ['sign', 'verify']],
     [ undefined, 'SHA-384', ['sign', 'verify']],
     [ undefined, 'SHA-512', ['sign', 'verify']],
+    [ undefined, 'SHA3-256', ['sign', 'verify']],
+    [ undefined, 'SHA3-384', ['sign', 'verify']],
+    [ undefined, 'SHA3-512', ['sign', 'verify']],
     [ 128, 'SHA-256', ['sign', 'verify']],
     [ 1024, 'SHA-512', ['sign', 'verify']],
   ];
@@ -680,6 +693,49 @@ assert.throws(() => new CryptoKey(), { code: 'ERR_ILLEGAL_CONSTRUCTOR' });
   ];
 
   const tests = kTests.map((args) => test(...args));
+
+  Promise.all(tests).then(common.mustCall());
+}
+
+// Test ML-DSA Key Generation
+if (hasOpenSSL(3, 5)) {
+  async function test(
+    name,
+    privateUsages,
+    publicUsages = privateUsages) {
+
+    let usages = privateUsages;
+    if (publicUsages !== privateUsages)
+      usages = usages.concat(publicUsages);
+
+    const { publicKey, privateKey } = await subtle.generateKey({
+      name,
+    }, true, usages);
+
+    assert(publicKey);
+    assert(privateKey);
+    assert(isCryptoKey(publicKey));
+    assert(isCryptoKey(privateKey));
+
+    assert.strictEqual(publicKey.type, 'public');
+    assert.strictEqual(privateKey.type, 'private');
+    assert.strictEqual(publicKey.toString(), '[object CryptoKey]');
+    assert.strictEqual(privateKey.toString(), '[object CryptoKey]');
+    assert.strictEqual(publicKey.extractable, true);
+    assert.strictEqual(privateKey.extractable, true);
+    assert.deepStrictEqual(publicKey.usages, publicUsages);
+    assert.deepStrictEqual(privateKey.usages, privateUsages);
+    assert.strictEqual(publicKey.algorithm.name, name);
+    assert.strictEqual(privateKey.algorithm.name, name);
+    assert.strictEqual(privateKey.algorithm, privateKey.algorithm);
+    assert.strictEqual(privateKey.usages, privateKey.usages);
+    assert.strictEqual(publicKey.algorithm, publicKey.algorithm);
+    assert.strictEqual(publicKey.usages, publicKey.usages);
+  }
+
+  const kTests = ['ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87'];
+
+  const tests = kTests.map((name) => test(name, ['sign'], ['verify']));
 
   Promise.all(tests).then(common.mustCall());
 }
